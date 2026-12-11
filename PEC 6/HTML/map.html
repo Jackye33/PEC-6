@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GANAS — Cultural & Urban Explorer</title>
+  <!-- 1. Google Fonts: Inter -->
+  <link rel="preload" href="../ASSETS/FONTS/asap.woff2/AsapCondensed-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../ASSETS/FONTS/ROGFonts-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../CSS/global.css">
+  <link rel="stylesheet" href="../CSS/map.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+  <script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <script defer src="../JS/map.js"></script>
+  <script defer src="../JS/global.js"></script>
+  
+</head>
+<body>
+
+  <!-- ================= HEADER ================= -->
+  <header class="header">
+    <div class="header__container">
+
+      <!-- Logo + Brand -->
+      <a href="index.html" class="header__brand" aria-label="GANAS Home">
+        <img src="../ASSETS/LOGO/logo.ganas.svg" alt="GANAS Logo" class="header__logo">
+        <span class="header__brand-name">GANAS</span>
+      </a>
+
+      <!-- Pulsante Hamburger (visibile solo su mobile) -->
+      <button type="button" class="header__burger" aria-label="Abrir menú" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <!-- Navigazione a pillole gialle -->
+      <nav class="header__nav" aria-label="Navegación principal">
+      <ul class="header__nav-list">
+        <li><a href="index.html" class="nav-pill">Home</a></li>
+        <li><a href="events.html" class="nav-pill">Events</a></li>
+        <li><a href="map.html" class="nav-pill">Map</a></li>
+      </ul>
+
+      <!-- Profilo Utente -->
+        <a href="profile.html" class="header__profile" aria-label="Perfil de usuario">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/>
+          </svg>
+        </a>
+      </nav>
+
+    </div>
+  </header>
+
+  <main class="main-content">
+
+  <!-- ================= BARRA FILTRI + RICERCA ================= -->
+  <section class="explorer-toolbar" aria-label="Filtros y búsqueda">
+    <div class="category-pills" role="group" aria-label="Categorías">
+      <button type="button" class="category-pill is-active">
+        <img src="../ASSETS/ICONS/music.svg.svg" alt="" class="category-pill__icon" aria-hidden="true">
+        <span>Music</span>
+      </button>
+      <button type="button" class="category-pill">
+        <img src="../ASSETS/ICONS/journal.svg.svg" alt="" class="category-pill__icon" aria-hidden="true">
+        <span>Literal</span>
+      </button>
+      <button type="button" class="category-pill">
+        <img src="../ASSETS/ICONS/art.svg.svg" alt="" class="category-pill__icon" aria-hidden="true">
+        <span>Arte</span>
+      </button>
+      <button type="button" class="category-pill">
+        <img src="../ASSETS/ICONS/game.svg.svg" alt="" class="category-pill__icon" aria-hidden="true">
+        <span>Games</span>
+      </button>
+      <button type="button" class="category-pill">
+        <img src="../ASSETS/ICONS/show.svg.svg" alt="" class="category-pill__icon" aria-hidden="true">
+        <span>Shows</span>
+      </button>
+    </div>
+
+    <form class="search-bar" role="search" action="#" method="get">
+      <button type="button" class="search-bar__menu-btn" aria-label="Filtros avanzados">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M3 6h18v2H3V6zm0 5h18v2H3v-2zm0 5h18v2H3v-2z"/>
+        </svg>
+      </button>
+      <input type="search" class="search-bar__input" placeholder="Hinted search text" aria-label="Hinted search text">
+      <button type="submit" class="search-bar__submit" aria-label="Buscar">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M15.5 14h-.79l-.28-.27A6.47 6.47 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/>
+        </svg>
+      </button>
+    </form>
+  </section>
+
+  <!-- ================= LAYOUT 3 COLONNE: PARAMETRI + MAPPA + ITINERARIO ================= -->
+  <section class="itinerary-layout" aria-label="Planificador de itinerario">
+
+    <!-- COLONNA 1: PARAMETROS ITINERARIO -->
+    <aside class="params-panel">
+      <div class="params-panel__header">
+        <h1 class="params-panel__title">
+          <span aria-hidden="true">🎛️</span> PARAMETROS ITINERARIO
+        </h1>
+        <button type="button" id="reset-params-btn" class="params-panel__reset" aria-label="Restablecer filtros">
+          <span class="reset-icon" aria-hidden="true">↻</span>
+          <span>Restablecer</span>
+        </button>
+      </div>
+
+      <!-- Selezione Città Spagnole -->
+      <div class="params-group">
+        <label for="city-select" class="params-group__label">Ciudades y Territorio</label>
+        <div class="city-select-wrapper">
+          <select id="city-select" class="city-select">
+            <option value="madrid" selected>Area Metropolitana de Madrid</option>
+            <option value="barcelona">Área Metropolitana de Barcelona</option>
+            <option value="valencia">Área Metropolitana de Valencia</option>
+            <option value="sevilla">Área Metropolitana de Sevilla</option>
+            <option value="bilbao">Área Metropolitana de Bilbao</option>
+            <option value="malaga">Área Metropolitana de Málaga</option>
+            <option value="zaragoza">Área Metropolitana de Zaragoza</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Filtro 1: Esperienze (selezione multipla) -->
+      <div class="params-group">
+        <span class="params-group__label">Que tipo de experiencias buscas?</span>
+        <div class="params-chips" data-group="multi">
+          <button type="button" class="filter-chip is-selected" data-default="true">Talleres practicos</button>
+          <button type="button" class="filter-chip">Patrimonio y memoria historica</button>
+          <button type="button" class="filter-chip is-selected" data-default="true">Musica en vivo</button>
+          <button type="button" class="filter-chip">Exposiciones</button>
+          <button type="button" class="filter-chip is-selected" data-default="true">Espacios autogestionados</button>
+        </div>
+      </div>
+
+      <!-- Filtro 2: Compagnia (selezione singola) -->
+      <div class="params-group">
+        <span class="params-group__label">Con quién vas?</span>
+        <div class="params-segmented" data-group="single">
+          <button type="button" class="segment-btn is-selected" data-default="true">Solo</button>
+          <button type="button" class="segment-btn">En pareja</button>
+          <button type="button" class="segment-btn">Con amigos</button>
+          <button type="button" class="segment-btn">En familia</button>
+        </div>
+      </div>
+
+      <!-- Filtro 3: Trasporto (selezione singola) -->
+      <div class="params-group">
+        <span class="params-group__label">Como te desplazaras?</span>
+        <div class="params-transport" data-group="single">
+          <button type="button" class="transport-btn">A pie</button>
+          <button type="button" class="transport-btn">En bicicleta</button>
+          <button type="button" class="transport-btn">Metro/Bus</button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- COLONNA 2: MAPPA INTERATTIVA ZOOMABILE CON PIN SALVABILI -->
+    <div class="interactive-map-box">
+      <div id="spain-map" class="interactive-map-box__canvas" aria-label="Mapa interactivo"></div>
+      <div class="interactive-map-box__hint">
+        📍 Clicca sulla mappa per pinnare e salvare un luogo (<span id="saved-pins-count">4</span> salvati)
+      </div>
+    </div>
+
+    <!-- COLONNA 3: ITINERARIO RECOMENDADO -->
+    <aside class="recommended-panel" aria-label="Itinerario Recomendado">
+      <h2 class="recommended-panel__title">Itinerario Recomendado</h2>
+
+      <ol class="timeline-list">
+        <!-- Tappa 1 -->
+        <li class="timeline-item">
+          <span class="timeline-item__num">1</span>
+          <div class="timeline-flip" tabindex="0">
+            <div class="timeline-flip__inner">
+              <!-- Fronte: solo il testo -->
+              <div class="timeline-flip__front">
+                <p class="timeline-flip__desc">
+                  Durante nuestra visita a la Puerta del Sol, veremos uno de los lugares más emblemáticos de Madrid. También descubriremos el famoso Kilómetro Cero y disfrutaremos del ambiente animado de la plaza.
+                </p>
+              </div>
+              <!-- Retro: orario e luogo -->
+              <div class="timeline-flip__back">
+                <div class="timeline-flip__meta">
+                  <img src="../ASSETS/ICONS/clock.svg.svg" alt="" class="timeline-flip__icon" aria-hidden="true">
+                  <span>10:00</span>
+                </div>
+                <div class="timeline-flip__meta">
+                  <img src="../ASSETS/ICONS/destination.svg.svg" alt="" class="timeline-flip__icon" aria-hidden="true">
+                  <span>Pl. Sol</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </li>
+
+              <!-- Tappa 2: Palacio Real -->
+        <li class="timeline-item">
+          <span class="timeline-item__num">2</span>
+          <div class="timeline-flip" tabindex="0">
+            <div class="timeline-flip__inner">
+              <!-- Fronte: solo il testo -->
+              <div class="timeline-flip__front">
+                <p class="timeline-flip__desc">
+                  Durante nuestra visita al Palacio Real de Madrid, contemplaremos su imponente fachada barroca y los elegantes Jardines de Sabatini. Descubriremos la historia de la monarquía española en uno de los palacios más grandes de Europa.
+                </p>
+              </div>
+              <!-- Retro: orario e luogo -->
+              <div class="timeline-flip__back">
+                <div class="timeline-flip__meta">
+                  <img src="../ASSETS/ICONS/clock.svg.svg" alt="" class="timeline-flip__icon" aria-hidden="true">
+                  <span>12:30</span>
+                </div>
+                <div class="timeline-flip__meta">
+                  <img src="../ASSETS/ICONS/destination.svg.svg" alt="" class="timeline-flip__icon" aria-hidden="true">
+                  <span>Palacio Real</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </li>
+
+        <!-- Tappa 3 -->
+        <li class="timeline-item">
+          <span class="timeline-item__num">3</span>
+          <div class="timeline-flip" tabindex="0">
+            <div class="timeline-flip__inner">
+              <div class="timeline-flip__front">
+                <p class="timeline-flip__desc">
+                  Durante nuestra visita al Lago del Retiro, pasearemos junto al agua y disfrutaremos de la tranquilidad del entorno. También observaremos las barcas y admiraremos el paisaje del parque.
+                </p>
+              </div>
+              <div class="timeline-flip__back">
+                <div class="timeline-flip__meta">
+                  <img src="../ASSETS/ICONS/clock.svg.svg" alt="" class="timeline-flip__icon" aria-hidden="true">
+                  <span>15:00</span>
+                </div>
+                <div class="timeline-flip__meta">
+                  <img src="../ASSETS/ICONS/destination.svg.svg" alt="" class="timeline-flip__icon" aria-hidden="true">
+                  <span>Retiro</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </li>
+
+        <!-- Tappa 4 -->
+        <li class="timeline-item">
+          <span class="timeline-item__num">4</span>
+          <div class="timeline-flip" tabindex="0">
+            <div class="timeline-flip__inner">
+              <div class="timeline-flip__front">
+                <p class="timeline-flip__desc">
+                  Durante nuestra visita a la Plaza Mayor, admiraremos su hermosa arquitectura y sus elegantes soportales. Pasearemos por la plaza y conoceremos parte de la historia de Madrid.
+                </p>
+              </div>
+              <div class="timeline-flip__back">
+                <div class="timeline-flip__meta">
+                  <img src="../ASSETS/ICONS/clock.svg.svg" alt="" class="timeline-flip__icon" aria-hidden="true">
+                  <span>18:30</span>
+                </div>
+                <div class="timeline-flip__meta">
+                  <img src="../ASSETS/ICONS/destination.svg.svg" alt="" class="timeline-flip__icon" aria-hidden="true">
+                  <span>Templo Debod</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </li>
+      </ol>
+
+      <!-- 3 Metriche finali (STEPS, ATTRACIONES, PRECIO) -->
+      <div class="recommended-stats">
+        <div class="stat-box">
+          <span class="stat-box__label">STEPS</span>
+          <div class="stat-box__card">20.000 👣</div>
+        </div>
+        <div class="stat-box">
+          <span class="stat-box__label">ATTRACIONES</span>
+          <div class="stat-box__card">4 🏛️</div>
+        </div>
+        <div class="stat-box">
+          <span class="stat-box__label">PRECIO</span>
+          <div class="stat-box__card">100 €</div>
+        </div>
+      </div>
+    </aside>
+
+  </section>
+
+</main>
+
+  <footer class="footer">
+    <div class="footer__container">
+
+      <!-- Colonna Sinistra: Logo + Email + Brand -->
+      <div class="footer__brand-block">
+        <div class="footer__top-row">
+          <img src="../ASSETS/LOGO/logo.ganas.svg" alt="GANAS Logo" class="footer__logo">
+          <a href="mailto:demax@mail.com" class="footer__email">demax@mail.com</a>
+        </div>
+        <span class="footer__brand-name">GANAS</span>
+      </div>
+
+      <!-- Colonna Destra: 3 gruppi di link -->
+      <div class="footer__links">
+        <div class="footer__col">
+          <h2 class="footer__heading">Contacts</h2>
+          <ul class="footer__list">
+            <li><a href="#instagram" class="footer__link">Instagram <span class="footer__badge">IG</span></a></li>
+            <li><a href="#linkedin" class="footer__link">LinkedIn <span class="footer__badge">in</span></a></li>
+            <li><a href="#behance" class="footer__link">BeHance <span class="footer__badge">Bē</span></a></li>
+          </ul>
+        </div>
+
+        <div class="footer__col">
+          <h2 class="footer__heading">Company</h2>
+          <ul class="footer__list">
+            <li><a href="#privacy" class="footer__link">Privacy</a></li>
+            <li><a href="#terms" class="footer__link">Terms</a></li>
+          </ul>
+        </div>
+
+        <div class="footer__col">
+          <h2 class="footer__heading">Studio</h2>
+          <ul class="footer__list">
+            <li><a href="#works" class="footer__link">Works</a></li>
+            <li><a href="#projects" class="footer__link">Projects</a></li>
+            <li><a href="#services" class="footer__link">Services</a></li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </footer>
+
+</body>
+</html>

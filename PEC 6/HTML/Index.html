@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GANAS — Cultural & Urban Explorer</title>
+  <link rel="preload" href="../ASSETS/FONTS/asap.woff2/AsapCondensed-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../ASSETS/FONTS/ROGFonts-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+  <link rel="stylesheet" href="../CSS/global.css">
+  <link rel="stylesheet" href="../CSS/index.css">
+  <script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <script defer src="../JS/global.js"></script>
+  <script defer src="../JS/index.js"></script>
+</head>
+<body>
+
+  <!-- ================= HEADER ================= -->
+  <header class="header">
+  <div class="header__container">
+
+    <!-- Logo + Brand -->
+    <a href="index.html" class="header__brand" aria-label="GANAS Home">
+      <img src="../ASSETS/LOGO/logo.ganas.svg" alt="GANAS Logo" class="header__logo">
+      <span class="header__brand-name">GANAS</span>
+    </a>
+
+    <!-- Pulsante Hamburger (visibile solo su mobile) -->
+    <button type="button" class="header__burger" aria-label="Abrir menú" aria-expanded="false">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+
+    <!-- Navigazione principale le classi esatte -->
+    <nav class="header__nav" aria-label="Navegación principal">
+      <ul class="header__nav-list">
+        <li><a href="index.html" class="nav-pill">Home</a></li>
+        <li><a href="events.html" class="nav-pill">Events</a></li>
+        <li><a href="map.html" class="nav-pill">Map</a></li>
+      </ul>
+
+      <!-- Profilo Usuario -->
+      <a href="profile.html" class="header__profile" aria-label="Perfil de usuario">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/>
+        </svg>
+      </a>
+    </nav>
+
+  </div>
+</header>
+  <!-- ================= MAIN ================= -->
+  <main class="main-content">
+
+  <!-- ================= BARRA RICERCA ================= -->
+  <section class="explorer-toolbar" aria-label="Filtros y búsqueda">
+    
+    <!-- 5 Pillole arancioni -->
+    <div class="category-pills" role="group" aria-label="Categorías">
+      <button type="button" class="category-pill">
+        <img src="../ASSETS/ICONS/music.svg.svg" alt="" class="category-pill__icon" aria-hidden="true">
+        <span>Music</span>
+      </button>
+
+      <button type="button" class="category-pill">
+        <img src="../ASSETS/ICONS/journal.svg.svg" alt="" class="category-pill__icon" aria-hidden="true">
+        <span>Literal</span>
+      </button>
+
+      <button type="button" class="category-pill">
+        <img src="../ASSETS/ICONS/art.svg.svg" alt="" class="category-pill__icon" aria-hidden="true">
+        <span>Arte</span>
+      </button>
+
+      <button type="button" class="category-pill">
+        <img src="../ASSETS/ICONS/game.svg.svg" alt="" class="category-pill__icon" aria-hidden="true">
+        <span>Games</span>
+      </button>
+
+      <button type="button" class="category-pill">
+        <img src="../ASSETS/ICONS/show.svg.svg" alt="" class="category-pill__icon" aria-hidden="true">
+        <span>Shows</span>
+      </button>
+    </div>
+
+    <form class="search-bar" role="search" action="#" method="get">
+      <button type="button" class="search-bar__menu-btn" aria-label="Filtros avanzados">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M3 6h18v2H3V6zm0 5h18v2H3v-2zm0 5h18v2H3v-2z"/>
+        </svg>
+      </button>
+      <input
+        type="search"
+        class="search-bar__input"
+        placeholder="Hinted search text"
+        aria-label="Hinted search text"
+      >
+      <button type="submit" class="search-bar__submit" aria-label="Buscar">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M15.5 14h-.79l-.28-.27A6.47 6.47 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/>
+        </svg>
+      </button>
+    </form>
+
+  </section>
+
+  <!-- ================= CONTENUTO PRINCIPALE ================= -->
+  <section class="explorer-grid" aria-label="Lugares destacados y mapa">
+
+    <!-- Colonna Sinistra: Griglia 2x3 di Card -->
+    <div class="places-grid">
+
+      <!-- CARD 1 -->
+      <article class="place-card">
+        <img src="../ASSETS/IMG/cibeles.webp" alt="Palacio de Cibeles Madrid" class="place-card__img">
+        <div class="place-card__actions">
+          <a href="#ficha-1" class="card-pill">
+            <span>Ficha</span>
+            <img src="../ASSETS/ICONS/eye.svg.svg" alt="" class="card-pill__icon" aria-hidden="true">
+          </a>
+          <a href="#direct-1" class="card-pill">
+            <span>Direct.</span>
+            <img src="../ASSETS/ICONS/arrow.svg.svg" alt="" class="card-pill__icon" aria-hidden="true">
+          </a>
+          <button type="button" class="card-pill">
+            <span>Add</span>
+            <img src="../ASSETS/ICONS/comment.svg.svg" alt="" class="card-pill__icon" aria-hidden="true">
+          </button>
+        </div>
+      </article>
+
+      <!-- CARD 2 -->
+      <article class="place-card">
+        <img src="../ASSETS/IMG/madrid-lakes.webp" alt="Monumento a Alfonso XII Retiro" class="place-card__img">
+        <div class="place-card__actions">
+          <a href="#ficha-1" class="card-pill">
+            <span>Ficha</span>
+            <img src="../ASSETS/ICONS/eye.svg.svg" alt="" class="card-pill__icon" aria-hidden="true">
+          </a>
+          <a href="#direct-1" class="card-pill">
+            <span>Direct.</span>
+            <img src="../ASSETS/ICONS/arrow.svg.svg" alt="" class="card-pill__icon" aria-hidden="true">
+          </a>
+          <button type="button" class="card-pill">
+            <span>Add</span>
+            <img src="../ASSETS/ICONS/comment.svg.svg" alt="" class="card-pill__icon" aria-hidden="true">
+          </button>
+        </div>
+      </article>
+
+      <!-- CARD 3 -->
+      <article class="place-card">
+        <img src="../ASSETS/IMG/plaza_mayor.webp" alt="Plaza Mayor Madrid" class="place-card__img">
+        <div class="place-card__actions">
+          <a href="#ficha-1" class="card-pill">
+            <span>Ficha</span>
+            <img src="../ASSETS/ICONS/eye.svg.svg" alt="" class="card-pill__icon" aria-hidden="true">
+          </a>
+          <a href="#direct-1" class="card-pill">
+            <span>Direct.</span>
+            <img src="../ASSETS/ICONS/arrow.svg.svg" alt="" class="card-pill__icon" aria-hidden="true">
+          </a>
+          <button type="button" class="card-pill">
+            <span>Add</span>
+            <img src="../ASSETS/ICONS/comment.svg.svg" alt="" class="card-pill__icon" aria-hidden="true">
+          </button>
+        </div>
+      </article>
+
+      <!-- CARD 4 -->
+      <article class="place-card">
+        <img src="../ASSETS/IMG/palacio_vetro.webp" alt="Palacio de Cristal Retiro" class="place-card__img">
+        <div class="place-card__actions">
+          <a href="#ficha-1" class="card-pill">
+            <span>Ficha</span>
+            <img src="../ASSETS/ICONS/eye.svg.svg" alt="" class="card-pill__icon" aria-hidden="true">
+          </a>
+          <a href="#direct-1" class="card-pill">
+            <span>Direct.</span>
+            <img src="../ASSETS/ICONS/arrow.svg.svg" alt="" class="card-pill__icon" aria-hidden="true">
+          </a>
+          <button type="button" class="card-pill">
+            <span>Add</span>
+            <img src="../ASSETS/ICONS/comment.svg.svg" alt="" class="card-pill__icon" aria-hidden="true">
+          </button>
+        </div>
+      </article>
+
+      <!-- CARD 5 -->
+      <article class="place-card">
+        <img src="../ASSETS/IMG/Templo-de-Debod.webp" alt="Templo de Debod Madrid" class="place-card__img">
+        <div class="place-card__actions">
+          <a href="#ficha-1" class="card-pill">
+            <span>Ficha</span>
+            <img src="../ASSETS/ICONS/eye.svg.svg" alt="" class="card-pill__icon" aria-hidden="true">
+          </a>
+          <a href="#direct-1" class="card-pill">
+            <span>Direct.</span>
+            <img src="../ASSETS/ICONS/arrow.svg.svg" alt="" class="card-pill__icon" aria-hidden="true">
+          </a>
+          <button type="button" class="card-pill">
+            <span>Add</span>
+            <img src="../ASSETS/ICONS/comment.svg.svg" alt="" class="card-pill__icon" aria-hidden="true">
+          </button>
+        </div>
+      </article>
+
+      <!-- CARD 6 -->
+      <article class="place-card">
+        <img src="../ASSETS/IMG/schweppes.jpg" alt="Edificio Schweppes Gran Vía" class="place-card__img">
+        <div class="place-card__actions">
+          <a href="#ficha-1" class="card-pill">
+            <span>Ficha</span>
+            <img src="../ASSETS/ICONS/eye.svg.svg" alt="" class="card-pill__icon" aria-hidden="true">
+          </a>
+          <a href="#direct-1" class="card-pill">
+            <span>Direct.</span>
+            <img src="../ASSETS/ICONS/arrow.svg.svg" alt="" class="card-pill__icon" aria-hidden="true">
+          </a>
+          <button type="button" class="card-pill">
+            <span>Add</span>
+            <img src="../ASSETS/ICONS/comment.svg.svg" alt="" class="card-pill__icon" aria-hidden="true">
+          </button>
+        </div>
+      </article>
+
+    </div>
+
+    <!-- Colonna Destra: Contenitore Mappa -->
+    <aside class="map-widget" aria-label="Mapa interactivo de Madrid">
+  <div class="map-widget__frame">
+    <div id="home-map" style="width: 100%; height: 100%; min-height: 28rem;"></div>
+  </div>
+</aside>
+  </section>
+</main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="footer">
+    <div class="footer__container">
+
+      <!-- Colonna Sinistra: Logo + Email + Brand -->
+      <div class="footer__brand-block">
+        <div class="footer__top-row">
+          <img src="../ASSETS/LOGO/logo.ganas.svg" alt="GANAS Logo" class="footer__logo">
+          <a href="mailto:demax@mail.com" class="footer__email">demax@mail.com</a>
+        </div>
+        <span class="footer__brand-name">GANAS</span>
+      </div>
+
+      <!-- Colonna Destra: 3 gruppi di link -->
+      <div class="footer__links">
+        <div class="footer__col">
+          <h2 class="footer__heading">Contacts</h2>
+          <ul class="footer__list">
+            <li><a href="#instagram" class="footer__link">Instagram <span class="footer__badge">IG</span></a></li>
+            <li><a href="#linkedin" class="footer__link">LinkedIn <span class="footer__badge">in</span></a></li>
+            <li><a href="#behance" class="footer__link">BeHance <span class="footer__badge">Bē</span></a></li>
+          </ul>
+        </div>
+
+        <div class="footer__col">
+          <h2 class="footer__heading">Company</h2>
+          <ul class="footer__list">
+            <li><a href="#privacy" class="footer__link">Privacy</a></li>
+            <li><a href="#terms" class="footer__link">Terms</a></li>
+          </ul>
+        </div>
+
+        <div class="footer__col">
+          <h2 class="footer__heading">Studio</h2>
+          <ul class="footer__list">
+            <li><a href="#works" class="footer__link">Works</a></li>
+            <li><a href="#projects" class="footer__link">Projects</a></li>
+            <li><a href="#services" class="footer__link">Services</a></li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </footer>
+
+</body>
+</html>

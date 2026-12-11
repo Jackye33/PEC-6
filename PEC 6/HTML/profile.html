@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GANAS — Cultural & Urban Explorer</title>
+  <!-- 1. Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Asap+Condensed:wght@400;500;700&family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+
+<!-- 2. Preload del font locale ROG Fonts (assicurati di avere il file nella cartella ASSETS/FONTS/) -->
+<link rel="preload" href="../ASSETS/FONTS/ROGFonts-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../CSS/global.css">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+<link rel="stylesheet" href="../CSS/global.css">
+<link rel="stylesheet" href="../CSS/profile.css">
+<script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+<script defer src="../JS/profile.js"></script>
+<script defer src="../JS/global.js"></script>
+  
+</head>
+<body>
+
+<!-- ================= HEADER ================= -->
+<header class="header">
+    <div class="header__container">
+
+      <!-- Logo + Brand -->
+      <a href="index.html" class="header__brand" aria-label="GANAS Home">
+        <img src="../ASSETS/LOGO/logo.ganas.svg" alt="GANAS Logo" class="header__logo">
+        <span class="header__brand-name">GANAS</span>
+      </a>
+
+      <!-- Pulsante Hamburger (visibile solo su mobile) -->
+      <button type="button" class="header__burger" aria-label="Abrir menú" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <!-- Navigazione a pillole gialle -->
+      <nav class="header__nav" aria-label="Navegación principal">
+      <ul class="header__nav-list">
+        <li><a href="index.html" class="nav-pill">Home</a></li>
+        <li><a href="events.html" class="nav-pill">Events</a></li>
+        <li><a href="map.html" class="nav-pill">Map</a></li>
+      </ul>
+
+        <!-- Profilo Utente -->
+        <a href="profile.html" class="header__profile" aria-label="Perfil de usuario">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/>
+          </svg>
+        </a>
+      </nav>
+
+    </div>
+</header>
+
+<main class="profile-main">
+
+  <!-- ================= BANNER PROFILO + 3 CONTATORI ANIMATI ================= -->
+  <section class="profile-hero" aria-label="Información del usuario">
+    <div class="profile-hero__container">
+
+      <!-- Avatar + Nome -->
+      <div class="profile-user">
+        <div class="profile-user__info">
+          <div class="profile-user__name-row">
+            <h1 class="profile-user__name">Giacomo De Marco</h1>
+          </div>
+          <p class="profile-user__since">Explorador desde 2003</p>
+        </div>
+      </div>
+
+      <!-- 3 Blocchi Metriche (0 -> target sincronizzato) -->
+      <div class="profile-stats">
+        <article class="stat-pill-card">
+          <div class="stat-pill-card__icon-wrap">
+            <img src="../ASSETS/ICONS/museum.svg.svg" alt="" class="stat-pill-card__icon" aria-hidden="true">
+          </div>
+          <div class="stat-pill-card__data">
+            <span class="stat-pill-card__number js-counter" data-target="20">0</span>
+            <span class="stat-pill-card__label">Asociaciones visitadas</span>
+          </div>
+        </article>
+
+        <article class="stat-pill-card">
+          <div class="stat-pill-card__icon-wrap">
+            <img src="../ASSETS/ICONS/world.svg.svg" alt="" class="stat-pill-card__icon" aria-hidden="true">
+          </div>
+          <div class="stat-pill-card__data">
+            <span class="stat-pill-card__number js-counter" data-target="12">0</span>
+            <span class="stat-pill-card__label">Países visitados</span>
+          </div>
+        </article>
+
+        <article class="stat-pill-card">
+          <div class="stat-pill-card__icon-wrap">
+            <img src="../ASSETS/ICONS/mechanich.svg.svg" alt="" class="stat-pill-card__icon" aria-hidden="true">
+          </div>
+          <div class="stat-pill-card__data">
+            <span class="stat-pill-card__number js-counter" data-target="45">0</span>
+            <span class="stat-pill-card__label">Talleres completados</span>
+          </div>
+        </article>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ================= CORPO PRINCIPALE A 3 COLONNE ================= -->
+  <section class="profile-dashboard" aria-label="Panel de actividad">
+
+    <!-- COLONNA 1: AFINIDADES CULTURALES (Barre + percentuali animate) -->
+    <article class="panel-card panel-card--yellow">
+      <header class="panel-card__header">
+        <img src="../ASSETS/ICONS/brain.svg.svg" alt="" class="panel-card__icon" aria-hidden="true">
+        <h2 class="panel-card__title panel-card__title--dark">Afinidades Culturales</h2>
+      </header>
+
+      <ul class="affinity-list">
+        <li class="affinity-item">
+          <div class="affinity-item__top">
+            <span class="affinity-item__name">Memoria Histórica y archivo</span>
+            <span class="affinity-item__percent js-percent" data-target="80">0%</span>
+          </div>
+          <div class="affinity-bar">
+            <div class="affinity-bar__fill js-bar" data-target="80"></div>
+          </div>
+        </li>
+
+        <li class="affinity-item">
+          <div class="affinity-item__top">
+            <span class="affinity-item__name">Arte visual y digital</span>
+            <span class="affinity-item__percent js-percent" data-target="93">0%</span>
+          </div>
+          <div class="affinity-bar">
+            <div class="affinity-bar__fill js-bar" data-target="93"></div>
+          </div>
+        </li>
+
+        <li class="affinity-item">
+          <div class="affinity-item__top">
+            <span class="affinity-item__name">Teatro y ópera</span>
+            <span class="affinity-item__percent js-percent" data-target="67">0%</span>
+          </div>
+          <div class="affinity-bar">
+            <div class="affinity-bar__fill js-bar" data-target="67"></div>
+          </div>
+        </li>
+
+        <li class="affinity-item">
+          <div class="affinity-item__top">
+            <span class="affinity-item__name">Cinema</span>
+            <span class="affinity-item__percent js-percent" data-target="82">0%</span>
+          </div>
+          <div class="affinity-bar">
+            <div class="affinity-bar__fill js-bar" data-target="82"></div>
+          </div>
+        </li>
+
+        <li class="affinity-item">
+          <div class="affinity-item__top">
+            <span class="affinity-item__name">Música y conciertos</span>
+            <span class="affinity-item__percent js-percent" data-target="95">0%</span>
+          </div>
+          <div class="affinity-bar">
+            <div class="affinity-bar__fill js-bar" data-target="95"></div>
+          </div>
+        </li>
+
+        <li class="affinity-item">
+          <div class="affinity-item__top">
+            <span class="affinity-item__name">Huertos y ecología</span>
+            <span class="affinity-item__percent js-percent" data-target="30">0%</span>
+          </div>
+          <div class="affinity-bar">
+            <div class="affinity-bar__fill js-bar" data-target="30"></div>
+          </div>
+        </li>
+      </ul>
+    </article>
+
+    <!-- COLONNA 2: MIS RUTAS (Mappa interattiva tracciabile) -->
+    <article class="panel-card panel-card--dark">
+      <header class="panel-card__header panel-card__header--between">
+        <div class="panel-card__header-left">
+          <img src="../ASSETS/ICONS/rutas.svg.svg" alt="" class="panel-card__icon" aria-hidden="true">
+          <h2 class="panel-card__title panel-card__title--yellow">Mis rutas</h2>
+        </div>
+        <button type="button" id="clear-route-btn" class="route-reset-btn" aria-label="Borrar ruta">
+          ↻ Limpiar ruta
+        </button>
+      </header>
+
+      <div class="route-builder">
+        <!-- Mappa Leaflet interattiva -->
+        <div id="user-route-map" class="route-builder__map" aria-label="Mapa para trazar rutas"></div>
+
+        <!-- Riepilogo percorso tracciato con le tue icone -->
+        <div class="route-summary">
+          <p class="route-summary__hint" id="route-hint">
+            Haz clic en el mapa para añadir paradas en orden y calcular tu ruta.
+          </p>
+
+          <div class="route-summary__metrics">
+            <span class="route-metric">
+              <img src="../ASSETS/ICONS/km.svg.svg" alt="" class="route-metric__icon" aria-hidden="true">
+              <strong id="route-km">0 km</strong>
+            </span>
+            <span class="route-metric">
+              <img src="../ASSETS/ICONS/parada.svg.svg" alt="" class="route-metric__icon" aria-hidden="true">
+              <strong id="route-stops">0 paradas</strong>
+            </span>
+            <span class="route-metric">
+              <img src="../ASSETS/ICONS/timer.svg.svg" alt="" class="route-metric__icon" aria-hidden="true">
+              <strong id="route-time">0:00 H</strong>
+            </span>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- COLONNA 3: TALLERES RESERVADOS (Flip Card 3D al mouseover) -->
+    <article class="panel-card panel-card--dark">
+      <header class="panel-card__header">
+        <img src="../ASSETS/ICONS/calendar.svg.svg" alt="" class="panel-card__icon" aria-hidden="true">
+        <h2 class="panel-card__title panel-card__title--yellow">Talleres Reservados</h2>
+      </header>
+
+      <div class="workshops-list">
+
+        <!-- Workshop 1 -->
+        <article class="flip-workshop" tabindex="0">
+          <div class="flip-workshop__inner">
+            <!-- Fronte: solo immagine + descrizione -->
+            <div class="flip-workshop__front">
+              <img src="../ASSETS/IMG/cibeles.webp" alt="Plaza Mayor Madrid" class="flip-workshop__img">
+              <p class="flip-workshop__desc">
+                Durante nuestra visita a la Plaza Mayor, admiraremos su hermosa arquitectura y sus elegantes soportales. Pasearemos por la plaza y conoceremos parte de la historia de Madrid.
+              </p>
+            </div>
+            <!-- Retro (al mouseover): orario + luogo -->
+            <div class="flip-workshop__back">
+              <div class="flip-workshop__info">
+                <img src="../ASSETS/ICONS/clock.svg.svg" alt="" class="flip-workshop__icon" aria-hidden="true">
+                <span>10:30</span>
+              </div>
+              <div class="flip-workshop__info">
+                <img src="../ASSETS/ICONS/destination.svg.svg" alt="" class="flip-workshop__icon" aria-hidden="true">
+                <span>Pl. Mayor</span>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Workshop 2 -->
+        <article class="flip-workshop" tabindex="0">
+          <div class="flip-workshop__inner">
+            <div class="flip-workshop__front">
+              <img src="../ASSETS/IMG/sol.webp" alt="Puerta del Sol Madrid" class="flip-workshop__img">
+              <p class="flip-workshop__desc">
+                Durante nuestra visita a la Puerta del Sol, veremos uno de los lugares más emblemáticos de Madrid. Descubriremos el famoso Kilómetro Cero y disfrutaremos del ambiente animado de la plaza.
+              </p>
+            </div>
+            <div class="flip-workshop__back">
+              <div class="flip-workshop__info">
+                <img src="../ASSETS/ICONS/clock.svg.svg" alt="" class="flip-workshop__icon" aria-hidden="true">
+                <span>12:45</span>
+              </div>
+              <div class="flip-workshop__info">
+                <img src="../ASSETS/ICONS/destination.svg.svg" alt="" class="flip-workshop__icon" aria-hidden="true">
+                <span>Pl. Sol</span>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Workshop 3 -->
+        <article class="flip-workshop" tabindex="0">
+          <div class="flip-workshop__inner">
+            <div class="flip-workshop__front">
+              <img src="../ASSETS/IMG/palacio_vetro.webp" alt="Parque del Retiro Madrid" class="flip-workshop__img">
+              <p class="flip-workshop__desc">
+                Durante nuestra visita al Parque del Retiro, pasearemos junto al estanque y admiraremos el Monumento a Alfonso XII rodeados de naturaleza en el corazón de Madrid.
+              </p>
+            </div>
+            <div class="flip-workshop__back">
+              <div class="flip-workshop__info">
+                <img src="../ASSETS/ICONS/clock.svg.svg" alt="" class="flip-workshop__icon" aria-hidden="true">
+                <span>12:45</span>
+              </div>
+              <div class="flip-workshop__info">
+                <img src="../ASSETS/ICONS/destination.svg.svg" alt="" class="flip-workshop__icon" aria-hidden="true">
+                <span>Retiro</span>
+              </div>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </article>
+
+  </section>
+
+</main>
+
+<footer class="footer">
+    <div class="footer__container">
+
+      <!-- Colonna Sinistra: Logo + Email + Brand -->
+      <div class="footer__brand-block">
+        <div class="footer__top-row">
+          <img src="../ASSETS/LOGO/logo.ganas.svg" alt="GANAS Logo" class="footer__logo">
+          <a href="mailto:demax@mail.com" class="footer__email">demax@mail.com</a>
+        </div>
+        <span class="footer__brand-name">GANAS</span>
+      </div>
+
+      <!-- Colonna Destra: 3 gruppi di link -->
+      <div class="footer__links">
+        <div class="footer__col">
+          <h2 class="footer__heading">Contacts</h2>
+          <ul class="footer__list">
+            <li><a href="#instagram" class="footer__link">Instagram <span class="footer__badge">IG</span></a></li>
+            <li><a href="#linkedin" class="footer__link">LinkedIn <span class="footer__badge">in</span></a></li>
+            <li><a href="#behance" class="footer__link">BeHance <span class="footer__badge">Bē</span></a></li>
+          </ul>
+        </div>
+
+        <div class="footer__col">
+          <h2 class="footer__heading">Company</h2>
+          <ul class="footer__list">
+            <li><a href="#privacy" class="footer__link">Privacy</a></li>
+            <li><a href="#terms" class="footer__link">Terms</a></li>
+          </ul>
+        </div>
+
+        <div class="footer__col">
+          <h2 class="footer__heading">Studio</h2>
+          <ul class="footer__list">
+            <li><a href="#works" class="footer__link">Works</a></li>
+            <li><a href="#projects" class="footer__link">Projects</a></li>
+            <li><a href="#services" class="footer__link">Services</a></li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+</footer>
+
+</body>
+</html>

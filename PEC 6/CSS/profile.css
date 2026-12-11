@@ -1,0 +1,431 @@
+/* ================= BANNER SUPERIORE UTENTE ================= */
+.profile-main {
+  flex: 1 0 auto;
+  width: 100%;
+  background-color: var(--color-white, #FFFFFF);
+}
+
+.profile-hero {
+  width: 100%;
+  background-color: #222222;
+  padding: 1.5rem 1.75rem;
+}
+
+.profile-hero__container {
+  max-width: var(--max-width, 1282px);
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  flex-wrap: wrap;
+}
+
+.profile-user {
+  display: flex;
+  align-items: center;
+  gap: 1.15rem;
+}
+
+.profile-user__avatar {
+  width: 6.25rem;
+  height: 6.25rem;
+  border-radius: 50%;
+  border: 3px solid var(--color-black, #000000);
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.profile-user__info {
+  font-family: var(--font-condensed, "Asap Condensed", sans-serif);
+  color: var(--color-yellow, #F8B313);
+}
+
+.profile-user__name-row {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.profile-user__name {
+  font-size: 1.75rem;
+  font-weight: 500;
+  line-height: 1.15;
+}
+
+.profile-user__badge {
+  width: 1.25rem;
+  height: 1.25rem;
+  object-fit: contain;
+}
+
+.profile-user__since {
+  font-size: 0.95rem;
+  opacity: 0.95;
+  margin-top: 0.2rem;
+}
+
+/* 3 Schede gialle dei contatori */
+.profile-stats {
+  display: flex;
+  align-items: center;
+  gap: 1.35rem;
+  flex-wrap: wrap;
+}
+
+.stat-pill-card {
+  display: flex;
+  align-items: center;
+  gap: 0.95rem;
+  min-width: 13.5rem;
+  padding: 0.85rem 1.25rem;
+  background-color: var(--color-yellow, #F8B313);
+  border-radius: 0.85rem;
+}
+
+.stat-pill-card__icon-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 3.1rem;
+  height: 3.1rem;
+  background-color: #222222;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.stat-pill-card__icon {
+  width: 1.65rem;
+  height: 1.65rem;
+  object-fit: contain;
+}
+
+.stat-pill-card__data {
+  display: flex;
+  flex-direction: column;
+  font-family: var(--font-condensed, "Asap Condensed", sans-serif);
+  color: var(--color-black, #000000);
+}
+
+.stat-pill-card__number {
+  font-size: 1.85rem;
+  font-weight: 500;
+  line-height: 1.05;
+  font-variant-numeric: tabular-nums;
+}
+
+.stat-pill-card__label {
+  font-size: 0.88rem;
+}
+
+/* ================= DASHBOARD A 3 COLONNE ================= */
+.profile-dashboard {
+  max-width: var(--max-width, 1282px);
+  margin: 0 auto;
+  padding: 1.75rem 1.75rem 2.5rem;
+  display: grid;
+  grid-template-columns: 0.95fr 1.15fr 1.15fr;
+  gap: 1.35rem;
+  align-items: stretch;
+}
+
+.panel-card {
+  border-radius: 0.65rem;
+  padding: 1.35rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+}
+
+.panel-card--yellow {
+  background-color: var(--color-yellow, #F8B313);
+  color: var(--color-black, #000000);
+}
+
+.panel-card--dark {
+  background-color: #222222;
+  color: var(--color-white, #FFFFFF);
+}
+
+.panel-card__header {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.panel-card__header--between {
+  justify-content: space-between;
+}
+
+.panel-card__header-left {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.panel-card__icon {
+  width: 1.85rem;
+  height: 1.85rem;
+  object-fit: contain;
+}
+
+.panel-card__title {
+  font-family: var(--font-condensed, "Asap Condensed", sans-serif);
+  font-size: 1.75rem;
+  font-weight: 500;
+  line-height: 1.1;
+}
+
+.panel-card__title--dark {
+  color: var(--color-black, #000000);
+}
+
+.panel-card__title--yellow {
+  color: var(--color-yellow, #F8B313);
+}
+
+/* ================= COLONNA 1: AFINIDADES CULTURALES ================= */
+.affinity-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+  margin-top: 0.4rem;
+}
+
+.affinity-item {
+  font-family: var(--font-condensed, "Asap Condensed", sans-serif);
+}
+
+.affinity-item__top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 1rem;
+  margin-bottom: 0.3rem;
+}
+
+.affinity-item__percent {
+  font-variant-numeric: tabular-nums;
+}
+
+.affinity-bar {
+  width: 100%;
+  height: 0.45rem;
+  background-color: #B8B8B8;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.affinity-bar__fill {
+  width: 0%;
+  height: 100%;
+  background-color: #222222;
+  border-radius: 999px;
+}
+
+/* ================= COLONNA 2: MIS RUTAS (MAPPA TRACCIABILE) ================= */
+.route-reset-btn {
+  background-color: var(--color-orange, #F15A24);
+  color: var(--color-black, #000000);
+  font-family: var(--font-condensed, "Asap Condensed", sans-serif);
+  font-size: 0.85rem;
+  font-weight: 700;
+  border: none;
+  border-radius: 999px;
+  padding: 0.3rem 0.75rem;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.route-reset-btn:hover {
+  background-color: var(--color-yellow, #F8B313);
+}
+
+.route-builder {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--color-yellow, #F8B313);
+  border-radius: 0.65rem;
+  overflow: hidden;
+}
+
+.route-builder__map {
+  width: 100%;
+  height: 17.5rem;
+  z-index: 1;
+}
+
+/* Pin numerati personalizzati sulla mappa */
+.custom-route-pin {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  background-color: var(--color-orange, #F15A24);
+  color: var(--color-black, #000000);
+  border: 2px solid var(--color-black, #000000);
+  border-radius: 50%;
+  font-family: var(--font-condensed, "Asap Condensed", sans-serif);
+  font-weight: 700;
+  font-size: 0.85rem;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+}
+
+.route-summary {
+  padding: 0.85rem 1rem;
+  color: var(--color-black, #000000);
+  font-family: var(--font-condensed, "Asap Condensed", sans-serif);
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.route-summary__hint {
+  font-size: 0.88rem;
+  text-align: center;
+  line-height: 1.25;
+}
+
+.route-summary__metrics {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 0.5rem;
+  border-top: 1px solid rgba(0, 0, 0, 0.2);
+  font-size: 0.92rem;
+}
+
+.route-metric {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.route-metric__icon {
+  width: 1.15rem;
+  height: 1.15rem;
+  object-fit: contain;
+}
+
+/* ================= COLONNA 3: TALLERES RESERVADOS (FLIP CARD 3D) ================= */
+.workshops-list {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1.15rem;
+  flex: 1;
+}
+
+.flip-workshop {
+  width: 100%;
+  height: 6.25rem;
+  perspective: 1000px;
+  cursor: pointer;
+}
+
+.flip-workshop__inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.6s cubic-bezier(0.4, 0.2, 0.2, 1);
+  transform-style: preserve-3d;
+}
+
+/* Rotazione su hover e focus */
+.flip-workshop:hover .flip-workshop__inner,
+.flip-workshop:focus-within .flip-workshop__inner {
+  transform: rotateX(180deg);
+}
+
+.flip-workshop__front,
+.flip-workshop__back {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 0.75rem;
+  overflow: hidden;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+/* Fronte: immagine a sinistra + descrizione a destra (senza orario/luogo) */
+.flip-workshop__front {
+  display: grid;
+  grid-template-columns: 48% 52%;
+  background-color: var(--color-yellow, #F8B313);
+  color: var(--color-black, #000000);
+}
+
+.flip-workshop__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.flip-workshop__desc {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.5rem 0.75rem;
+  font-family: var(--font-condensed, "Asap Condensed", sans-serif);
+  font-size: 0.78rem;
+  line-height: 1.18;
+  text-align: center;
+}
+
+/* Retro: orario e luogo ben visibili */
+.flip-workshop__back {
+  transform: rotateX(180deg);
+  background-color: var(--color-orange, #F15A24);
+  color: var(--color-black, #000000);
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  padding: 0 1.5rem;
+  font-family: var(--font-condensed, "Asap Condensed", sans-serif);
+  font-size: 1.35rem;
+  font-weight: 700;
+}
+
+.flip-workshop__info {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.flip-workshop__icon {
+  width: 1.6rem;
+  height: 1.6rem;
+  object-fit: contain;
+}
+
+/* ================= MEDIA QUERIES RESPONSIVE ================= */
+@media (max-width: 1120px) {
+  .profile-dashboard {
+    grid-template-columns: 1fr;
+  }
+
+  .profile-hero__container {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 640px) {
+  .profile-stats {
+    width: 100%;
+  }
+
+  .stat-pill-card {
+    width: 100%;
+  }
+
+  .flip-workshop {
+    height: 7.5rem;
+  }
+}

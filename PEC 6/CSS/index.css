@@ -1,0 +1,323 @@
+/* ================= MAIN CONTAINER ================= */
+.main-content {
+  flex: 1 0 auto;
+  width: 100%;
+  max-width: var(--max-width, 1282px);
+  margin: 0 auto;
+  padding: 1.5rem 1.75rem 2.25rem;
+}
+
+/* ================= TOOLBAR: PILLS ARANCIONI + SEARCH BAR ================= */
+.explorer-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.category-pills {
+  display: flex;
+  align-items: center;
+  gap: 0.95rem;
+  flex-wrap: wrap;
+}
+
+.category-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-width: 7.75rem;
+  height: 2.6rem;
+  padding: 0 1.15rem;
+  background-color: var(--color-orange);
+  color: var(--color-black);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 500;
+  border: 2px solid transparent;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.category-pill:hover,
+.category-pill.is-active {
+  background-color: var(--color-yellow);
+  border-color: var(--color-black);
+  transform: translateY(-2px);
+}
+
+.category-pill__icon {
+  width: 1.15rem;
+  height: 1.15rem;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.search-bar {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  max-width: 26.5rem;
+  height: 2.75rem;
+  padding: 0 0.9rem;
+  background-color: #EFEBF3;
+  border-radius: 999px;
+  gap: 0.65rem;
+  flex-shrink: 0;
+}
+
+.search-bar__menu-btn,
+.search-bar__submit {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: none;
+  color: #49454F;
+  cursor: pointer;
+  padding: 0;
+}
+
+.search-bar__menu-btn svg,
+.search-bar__submit svg {
+  width: 1.25rem;
+  height: 1.25rem;
+  fill: currentColor;
+}
+
+.search-bar__input {
+  flex: 1 1 auto;
+  min-width: 0;
+  border: none;
+  background: transparent;
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  color: var(--color-black);
+  outline: none;
+}
+
+.search-bar__input::placeholder {
+  color: #49454F;
+}
+
+/* ================= GRID CENTRALE: CARD (SX) + MAPPA (DX) ================= */
+.explorer-grid {
+  display: grid;
+  grid-template-columns: 1.38fr 1fr;
+  gap: 1.5rem;
+  align-items: stretch;
+}
+
+/* Griglia 2x3 delle card */
+.places-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.15rem;
+}
+
+.place-card {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9.5;
+  border-radius: 0.85rem;
+  overflow: hidden;
+  background-color: #EAEAEA;
+}
+
+.place-card__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+  transition: transform 0.35s ease;
+}
+
+.place-card:hover .place-card__img {
+  transform: scale(1.04);
+}
+
+.place-card__actions {
+  position: absolute;
+  bottom: 0.6rem;
+  left: 0.6rem;
+  right: 0.6rem;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.45rem;
+}
+
+.card-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.3rem;
+  height: 1.75rem;
+  padding: 0 0.5rem;
+  background-color: var(--color-yellow);
+  color: var(--color-black);
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  font-weight: 500;
+  text-decoration: none;
+  border: none;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.card-pill:hover {
+  background-color: var(--color-black);
+  color: var(--color-yellow);
+  transform: translateY(-1px);
+}
+
+.card-pill__icon {
+  width: 0.9rem;
+  height: 0.9rem;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+/* ================= WIDGET MAPPA A DESTRA ================= */
+.map-widget {
+  width: 100%;
+  display: flex;
+}
+
+.map-widget__frame {
+  position: relative;
+  width: 100%;
+  min-height: 28rem;
+  border-radius: 0.75rem;
+  overflow: hidden;
+  border: 1px solid #DCDCDC;
+}
+
+.map-widget__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+}
+
+.map-widget__overlay {
+  position: absolute;
+  bottom: 1.25rem;
+  left: 0.75rem;
+  width: min(17.5rem, calc(100% - 1.5rem));
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(4px);
+  padding: 0.5rem;
+  border-radius: 0.65rem;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.map-widget__categories {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.35rem;
+  margin-bottom: 0.45rem;
+}
+
+.map-cat-card {
+  position: relative;
+  height: 3.1rem;
+  border: none;
+  border-radius: 0.4rem;
+  overflow: hidden;
+  padding: 0;
+  cursor: pointer;
+}
+
+.map-cat-card__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.map-cat-card span {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 0.25rem;
+  background: linear-gradient(transparent 30%, rgba(0, 0, 0, 0.7));
+  color: var(--color-white);
+  font-size: 0.68rem;
+  font-weight: 600;
+}
+
+.map-widget__search {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  background: var(--color-white);
+  border: 1px solid #D0D0D0;
+  border-radius: 999px;
+  padding: 0.25rem 0.65rem;
+}
+
+.map-widget__search input {
+  width: 100%;
+  border: none;
+  outline: none;
+  font-size: 0.75rem;
+  background: transparent;
+}
+
+/* ================= MEDIA QUERIES RESPONSIVE ================= */
+@media (max-width: 1120px) {
+  .explorer-toolbar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .search-bar {
+    max-width: 100%;
+  }
+
+  /* Su tablet/mobile: prima le card, poi la mappa sotto */
+  .explorer-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .map-widget__frame {
+    min-height: 24rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .main-content {
+    padding: 1.25rem 1rem 2rem;
+  }
+
+  /* Pills arancioni disposte in verticale come richiesto */
+  .category-pills {
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+    gap: 0.65rem;
+  }
+
+  .category-pill {
+    width: 100%;
+    justify-content: flex-start;
+    padding: 0 1.25rem;
+  }
+
+  /* Prima le card (1 colonna su mobile) e poi la mappa */
+  .places-grid {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .map-widget__frame {
+    min-height: 20rem;
+  }
+}

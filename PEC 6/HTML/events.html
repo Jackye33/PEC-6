@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GANAS — Cultural & Urban Explorer</title>
+  <link rel="preload" href="../ASSETS/FONTS/asap.woff2/AsapCondensed-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../ASSETS/FONTS/ROGFonts-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../CSS/global.css">
+  <link rel="stylesheet" href="../CSS/events.css">
+  <script defer src="../JS/global.js"></script>
+  <script defer src="../JS/calendar.js"></script>
+  <script defer src="../JS/events.js"></script>
+</head>
+<body>
+
+  <!-- ================= HEADER ================= -->
+  <header class="header">
+    <div class="header__container">
+
+      <!-- Logo + Brand -->
+      <a href="index.html" class="header__brand" aria-label="GANAS Home">
+        <img src="../ASSETS/LOGO/logo.ganas.svg" alt="GANAS Logo" class="header__logo">
+        <span class="header__brand-name">GANAS</span>
+      </a>
+
+      <!-- Pulsante Hamburger (visibile solo su mobile) -->
+      <button type="button" class="header__burger" aria-label="Abrir menú" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <!-- Navigazione a pillole gialle -->
+      <nav class="header__nav" aria-label="Navegación principal">
+      <ul class="header__nav-list">
+        <li><a href="index.html" class="nav-pill">Home</a></li>
+        <li><a href="events.html" class="nav-pill">Events</a></li>
+        <li><a href="map.html" class="nav-pill">Map</a></li>
+      </ul>
+
+      <!-- Profilo Utente -->
+        <a href="profile.html" class="header__profile" aria-label="Perfil de usuario">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/>
+          </svg>
+        </a>
+      </nav>
+
+    </div>
+  </header>
+
+
+<main class="main-content">
+
+  <!-- ================= BARRA FILTRI + RICERCA ================= -->
+  
+  <section class="explorer-toolbar" aria-label="Filtros y búsqueda">
+    
+    <!-- 5 Pillole arancioni -->
+    <div class="category-pills" role="group" aria-label="Categorías">
+      <button type="button" class="category-pill">
+        <img src="../ASSETS/ICONS/music.svg.svg" alt="" class="category-pill__icon" aria-hidden="true">
+        <span>Music</span>
+      </button>
+
+      <button type="button" class="category-pill">
+        <img src="../ASSETS/ICONS/journal.svg.svg" alt="" class="category-pill__icon" aria-hidden="true">
+        <span>Literal</span>
+      </button>
+
+      <button type="button" class="category-pill">
+        <img src="../ASSETS/ICONS/art.svg.svg" alt="" class="category-pill__icon" aria-hidden="true">
+        <span>Arte</span>
+      </button>
+
+      <button type="button" class="category-pill">
+        <img src="../ASSETS/ICONS/game.svg.svg" alt="" class="category-pill__icon" aria-hidden="true">
+        <span>Games</span>
+      </button>
+
+      <button type="button" class="category-pill">
+        <img src="../ASSETS/ICONS/show.svg.svg" alt="" class="category-pill__icon" aria-hidden="true">
+        <span>Shows</span>
+      </button>
+    </div>
+
+    <form class="search-bar" role="search" action="#" method="get">
+      <button type="button" class="search-bar__menu-btn" aria-label="Filtros avanzados">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M3 6h18v2H3V6zm0 5h18v2H3v-2zm0 5h18v2H3v-2z"/>
+        </svg>
+      </button>
+      <input
+        type="search"
+        class="search-bar__input"
+        placeholder="Hinted search text"
+        aria-label="Hinted search text"
+      >
+      <button type="submit" class="search-bar__submit" aria-label="Buscar">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M15.5 14h-.79l-.28-.27A6.47 6.47 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/>
+        </svg>
+      </button>
+    </form>
+
+  </section>
+
+  <!-- ================= LAYOUT EVENTS: EVENTI A SINISTRA + CALENDARIO A DESTRA ================= -->
+  <section class="events-layout" aria-label="Programación de eventos">
+
+    <!-- Colonna Sinistra -->
+    <div class="events-column">
+
+      <!-- Intestazione data + linea nera -->
+      <div class="events-date-bar">
+        <h1 id="events-date-heading" class="events-date-bar__title">EVENTOS, HOY</h1>
+        <span class="events-date-bar__line" aria-hidden="true"></span>
+      </div>
+
+      <!-- 2 CARD GRANDI IN ALTO -->
+      <div class="events-featured-grid">
+
+        <!-- Card Grande 1: Cibeles -->
+        <article class="event-card-featured">
+          <div class="event-card-featured__media">
+            <img src="../ASSETS/IMG/cibeles.webp" alt="Plaza de Cibeles Madrid" class="event-card-featured__img">
+          </div>
+            <p class="event-card-featured__desc">
+              Durante nuestra visita a la Plaza de Cibeles, admiraremos la impresionante fuente y los elegantes edificios que la rodean. También disfrutaremos del ambiente animado del centro de Madrid y tomaremos muchas fotos. Será una experiencia inolvidable.
+            </p>
+
+            <div class="event-card-featured__meta-bottom">
+              <div class="event-card-featured__venue">
+            </div>
+          </div>
+        </article>
+
+        <!-- Card Grande 2: Retiro -->
+        <article class="event-card-featured">
+          <div class="event-card-featured__media">
+            <img src="../ASSETS/IMG/palacio_vetro.webp" alt="Parque del Retiro Madrid" class="event-card-featured__img">
+          </div>
+
+            <p class="event-card-featured__desc">
+              Durante nuestra visita al Parque del Retiro, disfrutaremos de sus hermosos jardines y de su ambiente tranquilo. También pasearemos junto al estanque y admiraremos el famoso Palacio de Cristal. Será una experiencia muy agradable y relajante.
+            </p>
+
+            <div class="event-card-featured__meta-bottom">
+              <div class="event-card-featured__venue">
+            </div>
+          </div>
+        </article>
+
+      </div>
+
+      <!-- 4 CARD ORIZZONTALI COMPATTE IN BASSO -->
+      <div class="events-compact-grid">
+
+        <!-- Compact 1: Templo de Debod -->
+        <article class="event-card-compact">
+          <div class="event-card-compact__media">
+            <img src="../ASSETS/IMG/Templo-de-Debod.webp" alt="Templo de Debod" class="event-card-compact__img">
+          </div>
+          <div class="event-card-compact__content">
+            <p class="event-card-compact__desc">
+              Durante nuestra visita al Templo de Debod, admiraremos este antiguo templo egipcio y aprenderemos sobre su historia. También disfrutaremos de las impresionantes vistas de la ciudad.
+            </p>
+          </div>
+        </article>
+
+        <!-- Compact 2: Plaza Mayor -->
+        <article class="event-card-compact">
+          <div class="event-card-compact__media">
+            <img src="../ASSETS/IMG/plaza_mayor.webp" alt="Plaza Mayor Madrid" class="event-card-compact__img">
+          </div>
+          <div class="event-card-compact__content">
+            <p class="event-card-compact__desc">
+              Durante nuestra visita a la Plaza Mayor, admiraremos su hermosa arquitectura y sus elegantes soportales. Pasearemos por la plaza y conoceremos parte de la historia de Madrid.
+            </p>
+          </div>
+        </article>
+
+        <!-- Compact 3: Lago del Retiro -->
+        <article class="event-card-compact">
+          <div class="event-card-compact__media">
+            <img src="../ASSETS/IMG/madrid-lakes.webp" alt="Lago del Retiro" class="event-card-compact__img">
+          </div>
+          <div class="event-card-compact__content">
+            <p class="event-card-compact__desc">
+              Durante nuestra visita al Lago del Retiro, pasearemos junto al agua y disfrutaremos de la tranquilidad del entorno. También observaremos las barcas y admiraremos el paisaje del parque.
+            </p>
+          </div>
+        </article>
+
+        <!-- Compact 4: Puerta del Sol -->
+        <article class="event-card-compact">
+          <div class="event-card-compact__media">
+            <img src="../ASSETS/IMG/tiopepe.webp" alt="Puerta del Sol" class="event-card-compact__img">
+          </div>
+          <div class="event-card-compact__content">
+            <p class="event-card-compact__desc">
+              Durante nuestra visita a la Puerta del Sol, veremos uno de los lugares más emblemáticos de Madrid. También descubriremos el famoso Kilómetro Cero y disfrutaremos del ambiente animado de la plaza.
+            </p>
+          </div>
+        </article>
+      </div>
+    </div>
+
+    <!-- Colonna Destra: Calendario Interattivo -->
+    <aside class="events-calendar" aria-label="Calendario de eventos">
+      <div class="calendar-box">
+        <div class="calendar-box__header">
+          <button type="button" id="cal-prev" class="calendar-box__nav" aria-label="Mes anterior">&#8249;</button>
+          <h2 id="cal-month-year" class="calendar-box__title">NOVEMBER 2026</h2>
+          <button type="button" id="cal-next" class="calendar-box__nav" aria-label="Mes siguiente">&#8250;</button>
+        </div>
+
+        <div class="calendar-box__weekdays" aria-hidden="true">
+          <span class="is-sunday">S</span>
+          <span>M</span>
+          <span>T</span>
+          <span>W</span>
+          <span>T</span>
+          <span>F</span>
+          <span>S</span>
+        </div>
+
+        <div id="cal-days" class="calendar-box__days" role="grid"></div>
+      </div>
+    </aside>
+
+  </section>
+
+</main>
+<footer class="footer">
+    <div class="footer__container">
+
+      <!-- Colonna Sinistra: Logo + Email + Brand -->
+      <div class="footer__brand-block">
+        <div class="footer__top-row">
+          <img src="../ASSETS/LOGO/logo.ganas.svg" alt="GANAS Logo" class="footer__logo">
+          <a href="mailto:demax@mail.com" class="footer__email">demax@mail.com</a>
+        </div>
+        <span class="footer__brand-name">GANAS</span>
+      </div>
+
+      <!-- Colonna Destra: 3 gruppi di link -->
+      <div class="footer__links">
+        <div class="footer__col">
+          <h2 class="footer__heading">Contacts</h2>
+          <ul class="footer__list">
+            <li><a href="#instagram" class="footer__link">Instagram <span class="footer__badge">IG</span></a></li>
+            <li><a href="#linkedin" class="footer__link">LinkedIn <span class="footer__badge">in</span></a></li>
+            <li><a href="#behance" class="footer__link">BeHance <span class="footer__badge">Bē</span></a></li>
+          </ul>
+        </div>
+
+        <div class="footer__col">
+          <h2 class="footer__heading">Company</h2>
+          <ul class="footer__list">
+            <li><a href="#privacy" class="footer__link">Privacy</a></li>
+            <li><a href="#terms" class="footer__link">Terms</a></li>
+          </ul>
+        </div>
+
+        <div class="footer__col">
+          <h2 class="footer__heading">Studio</h2>
+          <ul class="footer__list">
+            <li><a href="#works" class="footer__link">Works</a></li>
+            <li><a href="#projects" class="footer__link">Projects</a></li>
+            <li><a href="#services" class="footer__link">Services</a></li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </footer>
+
+</body>
+</html>

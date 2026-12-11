@@ -1,0 +1,601 @@
+/* ================= MAIN CONTAINER ================= */
+.main-content {
+  flex: 1 0 auto;
+  width: 100%;
+  max-width: var(--max-width, 1282px);
+  margin: 0 auto;
+  padding: 1.5rem 1.75rem 2.25rem;
+}
+
+/* ================= TOOLBAR: PILLS ARANCIONI + SEARCH BAR ================= */
+.explorer-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.category-pills {
+  display: flex;
+  align-items: center;
+  gap: 0.95rem;
+  flex-wrap: wrap;
+}
+
+.category-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-width: 7.75rem;
+  height: 2.6rem;
+  padding: 0 1.15rem;
+  background-color: var(--color-orange);
+  color: var(--color-black);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 500;
+  border: 2px solid transparent;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.category-pill:hover,
+.category-pill.is-active {
+  background-color: var(--color-yellow);
+  border-color: var(--color-black);
+  transform: translateY(-2px);
+}
+
+.category-pill__icon {
+  width: 1.15rem;
+  height: 1.15rem;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.search-bar {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  max-width: 26.5rem;
+  height: 2.75rem;
+  padding: 0 0.9rem;
+  background-color: #EFEBF3;
+  border-radius: 999px;
+  gap: 0.65rem;
+  flex-shrink: 0;
+}
+
+.search-bar__menu-btn,
+.search-bar__submit {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: none;
+  color: #49454F;
+  cursor: pointer;
+  padding: 0;
+}
+
+.search-bar__menu-btn svg,
+.search-bar__submit svg {
+  width: 1.25rem;
+  height: 1.25rem;
+  fill: currentColor;
+}
+
+.search-bar__input {
+  flex: 1 1 auto;
+  min-width: 0;
+  border: none;
+  background: transparent;
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  color: var(--color-black);
+  outline: none;
+}
+
+.search-bar__input::placeholder {
+  color: #49454F;
+}
+
+/* ================= LAYOUT GENERALE EVENTS ================= */
+.events-layout {
+  display: grid;
+  grid-template-columns: 1fr 20rem;
+  gap: 1.5rem;
+  align-items: start;
+}
+
+.events-column {
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+}
+
+/* ================= INTESTAZIONE DATA + LINEA NERA ================= */
+.events-date-bar {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.events-date-bar__title {
+  color: var(--color-black, #000000);
+  font-family: var(--font-display, "ROG Fonts", sans-serif);
+  font-size: 1.05rem;
+  font-weight: 400;
+  white-space: nowrap;
+}
+
+.events-date-bar__line {
+  flex: 1 1 auto;
+  height: 3px;
+  background-color: var(--color-black, #000000);
+}
+
+/* ================= 2 CARD GRANDI IN ALTO ================= */
+.events-featured-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.25rem;
+}
+
+.event-card-featured {
+  display: flex;
+  flex-direction: column;
+  background-color: var(--color-yellow, #F8B313);
+  border-radius: 0.9rem;
+  overflow: hidden;
+  transition: transform 0.25s ease;
+}
+
+.event-card-featured:hover {
+  transform: translateY(-3px);
+}
+
+.event-card-featured__media {
+  width: 100%;
+  height: 10.5rem;
+  overflow: hidden;
+  background-color: #DCDCDC;
+}
+
+.event-card-featured__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+}
+
+.event-card-featured__body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.85rem 1.1rem 0.95rem;
+  color: var(--color-black, #000000);
+  font-family: var(--font-condensed, "Asap Condensed", sans-serif);
+}
+
+.event-card-featured__meta-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+
+.event-card-featured__desc {
+  font-size: 0.92rem;
+  line-height: 1.25;
+  text-align: center;
+}
+
+.event-card-featured__meta-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font-size: 0.92rem;
+}
+
+.event-card-featured__venue {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+/* ================= ELEMENTI CONDIVISI (BADGE & ICONE META) ================= */
+.event-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.event-meta__icon {
+  width: 1.15rem;
+  height: 1.15rem;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.event-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.65rem;
+  height: 1.65rem;
+  background-color: var(--color-orange, #F15A24);
+  color: var(--color-black, #000000);
+  font-family: var(--font-condensed, "Asap Condensed", sans-serif);
+  font-size: 0.8rem;
+  font-weight: 700;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.event-badge--sm {
+  width: 1.35rem;
+  height: 1.35rem;
+  font-size: 0.72rem;
+}
+
+/* ================= 4 CARD ORIZZONTALI COMPATTE ================= */
+.events-compact-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem 1.25rem;
+}
+
+.event-card-compact {
+  display: grid;
+  grid-template-columns: 44% 56%;
+  min-height: 6.25rem;
+  background-color: var(--color-yellow, #F8B313);
+  border-radius: 0.75rem;
+  overflow: hidden;
+  transition: transform 0.25s ease;
+}
+
+.event-card-compact:hover {
+  transform: translateY(-2px);
+}
+
+.event-card-compact__media {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background-color: #DCDCDC;
+}
+
+.event-card-compact__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+}
+
+.event-card-compact__content {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.55rem 0.65rem;
+  color: var(--color-black, #000000);
+  font-family: var(--font-condensed, "Asap Condensed", sans-serif);
+}
+
+.event-card-compact__desc {
+  font-size: 0.76rem;
+  line-height: 1.18;
+  text-align: center;
+}
+
+.event-card-compact__aside {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 0.3rem;
+  padding-left: 0.45rem;
+  border-left: 1px solid rgba(0, 0, 0, 0.25);
+  font-size: 0.78rem;
+  white-space: nowrap;
+}
+
+/* ================= CALENDARIO INTERATTIVO ================= */
+.events-calendar {
+  width: 100%;
+}
+
+.calendar-box {
+  width: 100%;
+  background-color: var(--color-black, #000000);
+  color: var(--color-white, #FFFFFF);
+  font-family: var(--font-display, "ROG Fonts", sans-serif);
+  padding: 1.75rem 1.5rem;
+  border-radius: 0.25rem;
+}
+
+.calendar-box__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.calendar-box__title {
+  color: var(--color-white, #FFFFFF);
+  font-family: var(--font-display, "ROG Fonts", sans-serif);
+  font-size: 1.15rem;
+  font-weight: 400;
+  text-align: center;
+  letter-spacing: 0.04em;
+}
+
+.calendar-box__nav {
+  background: transparent;
+  border: none;
+  color: var(--color-yellow, #F8B313);
+  font-family: var(--font-display, "ROG Fonts", sans-serif);
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
+  padding: 0.15rem 0.4rem;
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.calendar-box__nav:hover {
+  color: var(--color-orange, #F15A24);
+  transform: scale(1.15);
+}
+
+.calendar-box__weekdays {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  text-align: center;
+  font-size: 0.9rem;
+  margin-bottom: 1rem;
+}
+
+.calendar-box__weekdays .is-sunday {
+  color: var(--color-orange, #F15A24);
+}
+
+.calendar-box__days {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  row-gap: 0.55rem;
+  text-align: center;
+}
+
+.calendar-day {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.1rem;
+  height: 2.1rem;
+  margin: 0 auto;
+  background: transparent;
+  border: none;
+  border-radius: 50%;
+  color: var(--color-white, #FFFFFF);
+  font-family: var(--font-display, "ROG Fonts", sans-serif);
+  font-size: 0.88rem;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
+}
+
+.calendar-day.is-sunday {
+  color: var(--color-orange, #F15A24);
+}
+
+.calendar-day:hover {
+  background-color: var(--color-orange, #F15A24);
+  color: var(--color-black, #000000);
+  transform: scale(1.08);
+}
+
+.calendar-day.is-selected {
+  background-color: var(--color-yellow, #F8B313);
+  color: var(--color-black, #000000);
+}
+
+.calendar-day--empty {
+  visibility: hidden;
+  pointer-events: none;
+}
+
+/* ================= FLIP SUL TESTO SOLO SU DESKTOP (> 960px) ================= */
+@media (min-width: 961px) {
+  .event-text-flip {
+    perspective: 1000px;
+    cursor: pointer;
+    width: 100%;
+    height: 100%;
+  }
+
+  .event-text-flip__inner {
+    display: grid;
+    width: 100%;
+    height: 100%;
+    transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    transform-style: preserve-3d;
+  }
+
+  .event-text-flip:hover .event-text-flip__inner,
+  .event-text-flip.is-flipped .event-text-flip__inner {
+    transform: rotateY(180deg);
+  }
+
+  .event-text-flip__front,
+  .event-text-flip__back {
+    grid-area: 1 / 1;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    border-radius: 0.75rem;
+  }
+
+  /* Fronte centrato sia nelle 2 card grandi sia nelle 4 compatte */
+  .event-text-flip__front {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+  }
+
+  /* 2 card grandi: Asap Condensed + testo centrato */
+  .event-card-featured .event-card-featured__body,
+  .event-card-featured .event-card-featured__desc {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    font-family: "Asap Condensed", sans-serif;
+    font-size: 1.08rem;
+    line-height: 1.3;
+  }
+
+  /* 4 card compatte: testo centrato su tutta l'area gialla */
+  .event-card-compact .event-card-compact__content {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    width: 100%;
+    height: 100%;
+  }
+
+  .event-card-compact .event-card-compact__desc {
+    text-align: center;
+  }
+
+  /* Retro nero GANAS con dettagli Lugar, Hora e Coste */
+  .event-text-flip__back {
+    transform: rotateY(180deg);
+    background-color: var(--color-black, #000000);
+    color: var(--color-white, #FFFFFF);
+    border: 2px solid var(--color-orange, #F15A24);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 0.55rem;
+    padding: 0.9rem 1.15rem;
+  }
+
+  .event-flip-row {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-family: var(--font-body, "Inter", sans-serif);
+    font-size: 0.92rem;
+    font-weight: 500;
+  }
+
+  .event-flip-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 4.2rem;
+    padding: 0.2rem 0.5rem;
+    background-color: var(--color-orange, #F15A24);
+    color: var(--color-black, #000000);
+    font-family: var(--font-display, "ROG Fonts", sans-serif);
+    font-size: 0.68rem;
+    border-radius: 999px;
+    text-transform: uppercase;
+  }
+
+  .event-flip-value {
+    color: var(--color-yellow, #F8B313);
+    font-weight: 600;
+  }
+}
+
+/* ================= MEDIA QUERIES TABLET & MOBILE ================= */
+@media (max-width: 1120px) {
+  .explorer-toolbar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .search-bar {
+    max-width: 100%;
+  }
+
+  .events-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .events-calendar {
+    max-width: 420px;
+    width: 100%;
+    margin: 0.5rem auto 0;
+  }
+}
+
+@media (max-width: 768px) {
+  .main-content {
+    padding: 1.25rem 1rem 2rem;
+  }
+
+  .category-pills {
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+    gap: 0.65rem;
+  }
+
+  .category-pill {
+    width: 100%;
+    justify-content: flex-start;
+    padding: 0 1.25rem;
+  }
+
+  .events-date-bar__title {
+    font-size: 0.9rem;
+  }
+
+  .events-featured-grid,
+  .events-compact-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .event-card-compact {
+    grid-template-columns: 1fr;
+  }
+
+  .event-card-compact__media {
+    height: 9rem;
+  }
+
+  .event-card-compact__content {
+    grid-template-columns: 1fr;
+    gap: 0.65rem;
+    padding: 0.75rem 0.9rem;
+  }
+
+  .event-card-compact__aside {
+    flex-direction: row;
+    justify-content: space-between;
+    width: 100%;
+    padding-left: 0;
+    padding-top: 0.5rem;
+    border-left: none;
+    border-top: 1px solid rgba(0, 0, 0, 0.25);
+  }
+}
